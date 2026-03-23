@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쪽집게 - 우리 학교 시험 대비 자료집</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#172554',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Noto Sans KR', sans-serif; }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Hero background pattern */
+    .hero-pattern {
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(37,99,235,0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(29,78,216,0.08) 0%, transparent 50%);
+    }
+
+    /* Subtle dot pattern for sections */
+    .dot-pattern {
+      background-image: radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Animated gradient shimmer on hero */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .gradient-animate {
+      background-size: 200% 200%;
+      animation: gradientShift 8s ease-in-out infinite;
+    }
+
+    /* Count-up style for metrics */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.7s ease-out forwards;
+    }
+    .fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+    .fade-in-up:nth-child(2) { animation-delay: 0.25s; }
+    .fade-in-up:nth-child(3) { animation-delay: 0.4s; }
+    .fade-in-up:nth-child(4) { animation-delay: 0.55s; }
+
+    /* Card hover lift */
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+    }
+
+    /* Mobile menu transitions */
+    .mobile-menu {
+      transition: max-height 0.35s ease, opacity 0.25s ease;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .mobile-menu.open {
+      max-height: 320px;
+      opacity: 1;
+    }
+
+    /* Grade arrow pulse */
+    @keyframes arrowPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .arrow-pulse {
+      animation: arrowPulse 2s ease-in-out infinite;
+    }
+
+    /* Search input glow */
+    .search-glow:focus {
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.25), 0 4px 20px rgba(37,99,235,0.15);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 shrink-0">
+          <div class="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <span class="text-xl font-extrabold text-primary-600 tracking-tight">쪽집게</span>
+        </a>
+
+        <!-- Desktop Search Bar -->
+        <div class="hidden md:flex flex-1 max-w-md mx-8">
+          <div class="relative w-full">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" placeholder="학교명을 입력하세요" class="w-full pl-10 pr-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:border-primary-500 focus:bg-white transition" />
+          </div>
+        </div>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-6">
+          <a href="reviews.html" class="text-sm font-medium text-gray-600 hover:text-primary-600 transition">후기</a>
+          <a href="#popular-schools" class="text-sm font-medium text-gray-600 hover:text-primary-600 transition">자료집 둘러보기</a>
+          <a href="#" class="inline-flex items-center px-5 py-2 text-sm font-semibold text-white bg-primary-600 rounded-full hover:bg-primary-700 transition shadow-sm shadow-primary-200">로그인</a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="hamburger-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition" aria-label="메뉴 열기">
+          <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+          </svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu md:hidden">
+        <div class="pb-4 pt-2 space-y-2">
+          <div class="relative mb-3">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" placeholder="학교명을 입력하세요" class="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 transition" />
+          </div>
+          <a href="reviews.html" class="block px-4 py-2.5 text-sm font-medium text-gray-700 rounded-xl hover:bg-primary-50 hover:text-primary-600 transition">후기</a>
+          <a href="#popular-schools" class="block px-4 py-2.5 text-sm font-medium text-gray-700 rounded-xl hover:bg-primary-50 hover:text-primary-600 transition">자료집 둘러보기</a>
+          <a href="#" class="block px-4 py-2.5 text-sm font-semibold text-center text-white bg-primary-600 rounded-xl hover:bg-primary-700 transition">로그인</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900 gradient-animate">
+    <!-- Background decorations -->
+    <div class="absolute inset-0 hero-pattern"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/3"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-500/20 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40 text-center">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 text-xs font-semibold text-primary-100 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
+        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+        2024학년도 2학기 자료 업데이트 완료
+      </div>
+
+      <!-- Headline -->
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white leading-tight tracking-tight">
+        우리 학교 시험,<br class="sm:hidden" />
+        <span class="text-primary-200">이미 분석 끝났습니다</span>
+      </h1>
+
+      <!-- Sub-copy -->
+      <p class="mt-6 text-lg sm:text-xl text-primary-100 font-medium">
+        평균 적중률 <span class="text-white font-bold">82%</span> &nbsp;|&nbsp; 누적 <span class="text-white font-bold">3만 부</span> 판매
+      </p>
+
+      <!-- Search CTA -->
+      <div class="mt-10 max-w-xl mx-auto">
+        <div class="relative">
+          <svg class="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" placeholder="학교명을 입력하세요" class="search-glow w-full pl-14 pr-32 py-4 sm:py-5 text-base sm:text-lg bg-white rounded-2xl border-0 focus:outline-none shadow-2xl shadow-primary-900/30 transition" />
+          <button class="absolute right-2 top-1/2 -translate-y-1/2 px-6 py-2.5 sm:py-3 text-sm sm:text-base font-bold text-white bg-primary-600 rounded-xl hover:bg-primary-700 transition shadow-lg shadow-primary-600/30">
+            검색
+          </button>
+        </div>
+      </div>
+
+      <!-- Trust signals -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-primary-200">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+          전국 180+ 학교
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+          교사 출제 패턴 분석
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+          즉시 PDF 다운로드
+        </span>
+      </div>
+    </div>
+
+    <!-- Wave divider -->
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+        <path d="M0 80V40C240 0 480 20 720 40C960 60 1200 20 1440 40V80H0Z" fill="white"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ===== TRUST METRICS BANNER ===== -->
+  <section class="relative bg-white py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+
+        <!-- Metric 1 -->
+        <div class="fade-in-up text-center p-6 sm:p-8 bg-gradient-to-br from-primary-50 to-blue-50 rounded-2xl border border-primary-100">
+          <div class="inline-flex items-center justify-center w-12 h-12 mb-4 bg-primary-100 rounded-xl">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+            </svg>
+          </div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-primary-700 tracking-tight">32,000<span class="text-2xl">+</span></div>
+          <div class="mt-1 text-sm font-medium text-gray-500">누적 판매 부수</div>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="fade-in-up text-center p-6 sm:p-8 bg-gradient-to-br from-primary-50 to-blue-50 rounded-2xl border border-primary-100">
+          <div class="inline-flex items-center justify-center w-12 h-12 mb-4 bg-primary-100 rounded-xl">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/>
+            </svg>
+          </div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-primary-700 tracking-tight">82<span class="text-2xl">%</span></div>
+          <div class="mt-1 text-sm font-medium text-gray-500">평균 적중률</div>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="fade-in-up text-center p-6 sm:p-8 bg-gradient-to-br from-primary-50 to-blue-50 rounded-2xl border border-primary-100">
+          <div class="inline-flex items-center justify-center w-12 h-12 mb-4 bg-primary-100 rounded-xl">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
+            </svg>
+          </div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-primary-700 tracking-tight">5,200<span class="text-2xl">+</span></div>
+          <div class="mt-1 text-sm font-medium text-gray-500">성적 향상 학생</div>
+        </div>
+
+        <!-- Metric 4 -->
+        <div class="fade-in-up text-center p-6 sm:p-8 bg-gradient-to-br from-primary-50 to-blue-50 rounded-2xl border border-primary-100">
+          <div class="inline-flex items-center justify-center w-12 h-12 mb-4 bg-primary-100 rounded-xl">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-primary-700 tracking-tight">180<span class="text-2xl">+</span></div>
+          <div class="mt-1 text-sm font-medium text-gray-500">지원 학교 수</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== SUCCESS STORIES SECTION ===== -->
+  <section class="relative bg-gray-50 py-20 sm:py-24">
+    <!-- Subtle dot pattern -->
+    <div class="absolute inset-0 dot-pattern opacity-40"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-14">
+        <span class="inline-block px-4 py-1.5 mb-4 text-xs font-bold text-primary-600 bg-primary-100 rounded-full uppercase tracking-wider">성적 향상 후기</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
+          실제 학생들의 <span class="text-primary-600">성적 변화</span>
+        </h2>
+        <p class="mt-3 text-gray-500 text-base sm:text-lg">쪽집게 자료집으로 성적이 오른 학생들의 생생한 후기입니다</p>
+      </div>
+
+      <!-- Success Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
+
+        <!-- Card 1 -->
+        <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 text-xs font-bold text-primary-700 bg-primary-100 rounded-lg">한영고</span>
+            <span class="text-sm text-gray-500">2학년 &middot; 수학</span>
+          </div>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="inline-flex items-center justify-center w-12 h-12 text-lg font-extrabold text-red-600 bg-red-50 border-2 border-red-200 rounded-xl">5</span>
+            <div class="arrow-pulse">
+              <svg class="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </div>
+            <span class="inline-flex items-center justify-center w-12 h-12 text-lg font-extrabold text-green-600 bg-green-50 border-2 border-green-200 rounded-xl">2</span>
+            <span class="ml-1 text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">3등급 UP</span>
+          </div>
+          <p class="text-gray-700 leading-relaxed text-sm sm:text-base">"매번 벼락치기만 했는데, 쪽집게 풀고 처음으로 2등급 받았어요"</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 text-xs font-bold text-primary-700 bg-primary-100 rounded-lg">숭문고</span>
+            <span class="text-sm text-gray-500">1학년 &middot; 영어</span>
+          </div>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="inline-flex items-center justify-center w-12 h-12 text-lg font-extrabold text-orange-600 bg-orange-50 border-2 border-orange-200 rounded-xl">4</span>
+            <div class="arrow-pulse">
+              <svg class="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </div>
+            <span class="inline-flex items-center justify-center w-12 h-12 text-lg font-extrabold text-green-600 bg-green-50 border-2 border-green-200 rounded-xl">1</span>
+            <span class="ml-1 text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">3등급 UP</span>
+          </div>
+          <p class="text-gray-700 leading-relaxed text-sm sm:text-base">"학교 기출 패턴을 정확히 짚어줘서 자신감이 생겼습니다"</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 text-xs font-bold text-primary-700 bg-primary-100 rounded-lg">세화고</span>
+            <span class="text-sm text-gray-500">3학년 &middot; 국어</span>
+          </div>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="inline-flex items-center justify-center w-12 h-12 text-lg font-extrabold text-red-600 bg-red-50 border-2 border-red-200 rounded-xl">6</span>
+            <div class="arrow-pulse">
+              <svg class="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </div>
+            <span class="inline-flex items-center justify-center w-12 h-12 text-lg font-extrabold text-green-600 bg-green-50 border-2 border-green-200 rounded-xl">3</span>
+            <span class="ml-1 text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">3등급 UP</span>
+          </div>
+          <p class="text-gray-700 leading-relaxed text-sm sm:text-base">"국어는 포기했었는데 이 자료집으로 3등급까지 올렸어요"</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="inline-flex items-center px-3 py-1 text-xs font-bold text-primary-700 bg-primary-100 rounded-lg">중동고</span>
+            <span class="text-sm text-gray-500">2학년 &middot; 과학</span>
+          </div>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="inline-flex items-center justify-center w-12 h-12 text-lg font-extrabold text-orange-600 bg-orange-50 border-2 border-orange-200 rounded-xl">3</span>
+            <div class="arrow-pulse">
+              <svg class="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </div>
+            <span class="inline-flex items-center justify-center w-12 h-12 text-lg font-extrabold text-green-600 bg-green-50 border-2 border-green-200 rounded-xl">1</span>
+            <span class="ml-1 text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">2등급 UP</span>
+          </div>
+          <p class="text-gray-700 leading-relaxed text-sm sm:text-base">"실험 문제까지 적중해서 놀랐습니다"</p>
+        </div>
+
+      </div>
+
+      <!-- CTA Link -->
+      <div class="text-center mt-10">
+        <a href="reviews.html" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-primary-600 bg-white border-2 border-primary-200 rounded-full hover:bg-primary-50 hover:border-primary-300 transition shadow-sm">
+          전체 후기 보기
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== POPULAR SCHOOLS SECTION ===== -->
+  <section id="popular-schools" class="bg-white py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-14">
+        <span class="inline-block px-4 py-1.5 mb-4 text-xs font-bold text-primary-600 bg-primary-100 rounded-full uppercase tracking-wider">인기 학교</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
+          지금 가장 많이 찾는 <span class="text-primary-600">학교</span>
+        </h2>
+        <p class="mt-3 text-gray-500 text-base sm:text-lg">내 학교를 클릭하고 맞춤 자료집을 확인하세요</p>
+      </div>
+
+      <!-- School Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+
+        <!-- School 1 -->
+        <a href="school.html" class="card-hover group block bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 text-center hover:border-primary-300 hover:bg-primary-50/30 transition">
+          <div class="w-14 h-14 mx-auto mb-3 bg-primary-100 rounded-2xl flex items-center justify-center group-hover:bg-primary-200 transition">
+            <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 group-hover:text-primary-700 transition">한영고</h3>
+          <p class="mt-1 text-xs text-gray-400">서울 강남구</p>
+        </a>
+
+        <!-- School 2 -->
+        <a href="school.html" class="card-hover group block bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 text-center hover:border-primary-300 hover:bg-primary-50/30 transition">
+          <div class="w-14 h-14 mx-auto mb-3 bg-primary-100 rounded-2xl flex items-center justify-center group-hover:bg-primary-200 transition">
+            <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 group-hover:text-primary-700 transition">숭문고</h3>
+          <p class="mt-1 text-xs text-gray-400">서울 종로구</p>
+        </a>
+
+        <!-- School 3 -->
+        <a href="school.html" class="card-hover group block bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 text-center hover:border-primary-300 hover:bg-primary-50/30 transition">
+          <div class="w-14 h-14 mx-auto mb-3 bg-primary-100 rounded-2xl flex items-center justify-center group-hover:bg-primary-200 transition">
+            <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 group-hover:text-primary-700 transition">세화고</h3>
+          <p class="mt-1 text-xs text-gray-400">서울 서초구</p>
+        </a>
+
+        <!-- School 4 -->
+        <a href="school.html" class="card-hover group block bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 text-center hover:border-primary-300 hover:bg-primary-50/30 transition">
+          <div class="w-14 h-14 mx-auto mb-3 bg-primary-100 rounded-2xl flex items-center justify-center group-hover:bg-primary-200 transition">
+            <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 group-hover:text-primary-700 transition">중동고</h3>
+          <p class="mt-1 text-xs text-gray-400">서울 강남구</p>
+        </a>
+
+        <!-- School 5 -->
+        <a href="school.html" class="card-hover group block bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 text-center hover:border-primary-300 hover:bg-primary-50/30 transition">
+          <div class="w-14 h-14 mx-auto mb-3 bg-primary-100 rounded-2xl flex items-center justify-center group-hover:bg-primary-200 transition">
+            <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 group-hover:text-primary-700 transition">휘문고</h3>
+          <p class="mt-1 text-xs text-gray-400">서울 강남구</p>
+        </a>
+
+        <!-- School 6 -->
+        <a href="school.html" class="card-hover group block bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 text-center hover:border-primary-300 hover:bg-primary-50/30 transition">
+          <div class="w-14 h-14 mx-auto mb-3 bg-primary-100 rounded-2xl flex items-center justify-center group-hover:bg-primary-200 transition">
+            <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 group-hover:text-primary-700 transition">대원외고</h3>
+          <p class="mt-1 text-xs text-gray-400">서울 광진구</p>
+        </a>
+
+        <!-- School 7 -->
+        <a href="school.html" class="card-hover group block bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 text-center hover:border-primary-300 hover:bg-primary-50/30 transition">
+          <div class="w-14 h-14 mx-auto mb-3 bg-primary-100 rounded-2xl flex items-center justify-center group-hover:bg-primary-200 transition">
+            <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 group-hover:text-primary-700 transition">한가람고</h3>
+          <p class="mt-1 text-xs text-gray-400">서울 강서구</p>
+        </a>
+
+        <!-- School 8 -->
+        <a href="school.html" class="card-hover group block bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 text-center hover:border-primary-300 hover:bg-primary-50/30 transition">
+          <div class="w-14 h-14 mx-auto mb-3 bg-primary-100 rounded-2xl flex items-center justify-center group-hover:bg-primary-200 transition">
+            <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-bold text-gray-900 group-hover:text-primary-700 transition">서울고</h3>
+          <p class="mt-1 text-xs text-gray-400">서울 서초구</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== PDF PREVIEW SECTION ===== -->
+  <section class="bg-gray-50 py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-14">
+        <span class="inline-block px-4 py-1.5 mb-4 text-xs font-bold text-primary-600 bg-primary-100 rounded-full uppercase tracking-wider">자료집 미리보기</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
+          이런 퀄리티로 <span class="text-primary-600">만듭니다</span>
+        </h2>
+        <p class="mt-3 text-gray-500 text-base sm:text-lg">철저한 분석과 깔끔한 편집으로 완성된 자료집</p>
+      </div>
+
+      <!-- Preview Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Preview 1: 핵심 개념 정리 -->
+        <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+          <div class="aspect-[3/4] bg-gradient-to-br from-gray-100 to-gray-200 relative flex flex-col items-center justify-center p-8">
+            <!-- Simulated PDF page -->
+            <div class="w-full h-full bg-white rounded-lg shadow-inner border border-gray-200 p-5 flex flex-col gap-3">
+              <div class="h-5 w-3/4 bg-primary-200 rounded"></div>
+              <div class="h-px bg-gray-200 my-1"></div>
+              <div class="h-3 w-full bg-gray-200 rounded"></div>
+              <div class="h-3 w-5/6 bg-gray-200 rounded"></div>
+              <div class="h-3 w-4/5 bg-gray-200 rounded"></div>
+              <div class="mt-3 p-3 bg-primary-50 rounded-lg border border-primary-100">
+                <div class="h-3 w-2/3 bg-primary-200 rounded mb-2"></div>
+                <div class="h-2.5 w-full bg-primary-100 rounded"></div>
+                <div class="h-2.5 w-4/5 bg-primary-100 rounded mt-1"></div>
+              </div>
+              <div class="h-3 w-full bg-gray-200 rounded mt-2"></div>
+              <div class="h-3 w-3/4 bg-gray-200 rounded"></div>
+              <div class="mt-3 p-3 bg-yellow-50 rounded-lg border border-yellow-100">
+                <div class="h-3 w-1/2 bg-yellow-200 rounded mb-2"></div>
+                <div class="h-2.5 w-full bg-yellow-100 rounded"></div>
+              </div>
+            </div>
+            <!-- Page number -->
+            <div class="absolute bottom-3 right-4 text-xs text-gray-400 font-medium">p.12</div>
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="font-bold text-gray-900">핵심 개념 정리</h3>
+            <p class="mt-1 text-sm text-gray-500">시험에 나올 핵심만 깔끔하게</p>
+          </div>
+        </div>
+
+        <!-- Preview 2: 예상 문제 -->
+        <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+          <div class="aspect-[3/4] bg-gradient-to-br from-gray-100 to-gray-200 relative flex flex-col items-center justify-center p-8">
+            <div class="w-full h-full bg-white rounded-lg shadow-inner border border-gray-200 p-5 flex flex-col gap-3">
+              <div class="h-5 w-2/3 bg-primary-200 rounded"></div>
+              <div class="h-px bg-gray-200 my-1"></div>
+              <!-- Question 1 -->
+              <div class="flex gap-2">
+                <div class="shrink-0 w-6 h-6 bg-primary-500 text-white text-xs font-bold rounded-full flex items-center justify-center">1</div>
+                <div class="flex-1">
+                  <div class="h-3 w-full bg-gray-200 rounded mb-1.5"></div>
+                  <div class="h-3 w-4/5 bg-gray-200 rounded"></div>
+                </div>
+              </div>
+              <div class="pl-8 space-y-1.5">
+                <div class="h-2.5 w-3/4 bg-gray-150 rounded flex items-center gap-1"><span class="shrink-0 w-4 h-2.5 bg-gray-300 rounded-sm"></span><span class="flex-1 h-2.5 bg-gray-150 rounded"></span></div>
+                <div class="h-2.5 w-3/4 bg-gray-150 rounded"></div>
+                <div class="h-2.5 w-3/4 bg-gray-150 rounded"></div>
+                <div class="h-2.5 w-3/4 bg-gray-150 rounded"></div>
+              </div>
+              <!-- Question 2 -->
+              <div class="flex gap-2 mt-2">
+                <div class="shrink-0 w-6 h-6 bg-primary-500 text-white text-xs font-bold rounded-full flex items-center justify-center">2</div>
+                <div class="flex-1">
+                  <div class="h-3 w-full bg-gray-200 rounded mb-1.5"></div>
+                  <div class="h-3 w-3/5 bg-gray-200 rounded"></div>
+                </div>
+              </div>
+              <div class="pl-8 space-y-1.5">
+                <div class="h-2.5 w-3/4 bg-gray-150 rounded"></div>
+                <div class="h-2.5 w-3/4 bg-gray-150 rounded"></div>
+                <div class="h-2.5 w-3/4 bg-gray-150 rounded"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-3 right-4 text-xs text-gray-400 font-medium">p.28</div>
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="font-bold text-gray-900">예상 문제</h3>
+            <p class="mt-1 text-sm text-gray-500">출제 패턴 기반 적중 문제</p>
+          </div>
+        </div>
+
+        <!-- Preview 3: 상세 해설 -->
+        <div class="card-hover bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+          <div class="aspect-[3/4] bg-gradient-to-br from-gray-100 to-gray-200 relative flex flex-col items-center justify-center p-8">
+            <div class="w-full h-full bg-white rounded-lg shadow-inner border border-gray-200 p-5 flex flex-col gap-3">
+              <div class="h-5 w-1/2 bg-primary-200 rounded"></div>
+              <div class="h-px bg-gray-200 my-1"></div>
+              <!-- Solution block -->
+              <div class="p-3 bg-green-50 rounded-lg border border-green-100">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <div class="w-5 h-5 bg-green-500 text-white text-xs font-bold rounded-full flex items-center justify-center">1</div>
+                  <div class="h-3 w-12 bg-green-300 rounded"></div>
+                </div>
+                <div class="h-2.5 w-full bg-green-100 rounded mb-1"></div>
+                <div class="h-2.5 w-5/6 bg-green-100 rounded mb-1"></div>
+                <div class="h-2.5 w-4/5 bg-green-100 rounded"></div>
+              </div>
+              <div class="p-3 bg-blue-50 rounded-lg border border-blue-100">
+                <div class="h-3 w-1/3 bg-blue-200 rounded mb-2"></div>
+                <div class="h-2.5 w-full bg-blue-100 rounded mb-1"></div>
+                <div class="h-2.5 w-3/4 bg-blue-100 rounded"></div>
+              </div>
+              <div class="p-3 bg-green-50 rounded-lg border border-green-100">
+                <div class="flex items-center gap-1.5 mb-2">
+                  <div class="w-5 h-5 bg-green-500 text-white text-xs font-bold rounded-full flex items-center justify-center">2</div>
+                  <div class="h-3 w-12 bg-green-300 rounded"></div>
+                </div>
+                <div class="h-2.5 w-full bg-green-100 rounded mb-1"></div>
+                <div class="h-2.5 w-2/3 bg-green-100 rounded"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-3 right-4 text-xs text-gray-400 font-medium">p.45</div>
+          </div>
+          <div class="p-5 text-center">
+            <h3 class="font-bold text-gray-900">상세 해설</h3>
+            <p class="mt-1 text-sm text-gray-500">풀이 과정을 단계별로 설명</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== FINAL CTA SECTION ===== -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900">
+    <!-- Decorative elements -->
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-white/5 rounded-full translate-y-1/2"></div>
+    </div>
+
+    <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+      <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+        지금 바로 성적 올리기<br />시작하세요
+      </h2>
+      <p class="mt-4 text-primary-200 text-base sm:text-lg">
+        우리 학교 맞춤 자료집으로 다음 시험을 준비하세요
+      </p>
+      <div class="mt-10">
+        <a href="#" class="inline-flex items-center gap-3 px-8 sm:px-10 py-4 sm:py-5 text-base sm:text-lg font-bold text-primary-700 bg-white rounded-2xl hover:bg-primary-50 transition shadow-2xl shadow-primary-900/30 hover:shadow-primary-900/40">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          내 학교 자료집 찾기
+        </a>
+      </div>
+      <p class="mt-6 text-sm text-primary-300">180개 이상의 학교 자료가 준비되어 있습니다</p>
+    </div>
+  </section>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-gray-900 text-gray-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+
+        <!-- Company info -->
+        <div class="sm:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </div>
+            <span class="text-lg font-bold text-white">쪽집게</span>
+          </div>
+          <div class="space-y-1 text-sm leading-relaxed">
+            <p>(주)에듀쪽집게</p>
+            <p>사업자등록번호: 123-45-67890</p>
+            <p>대표: 김교육</p>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="text-sm font-semibold text-gray-200 mb-4">서비스</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#popular-schools" class="hover:text-white transition">자료집 둘러보기</a></li>
+            <li><a href="reviews.html" class="hover:text-white transition">후기</a></li>
+            <li><a href="#" class="hover:text-white transition">고객문의</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-sm font-semibold text-gray-200 mb-4">약관 및 정책</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#" class="hover:text-white transition">이용약관</a></li>
+            <li><a href="#" class="hover:text-white transition">개인정보처리방침</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="mt-12 pt-8 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-gray-500">&copy; 2024 (주)에듀쪽집게. All rights reserved.</p>
+        <div class="flex items-center gap-4 text-xs">
+          <a href="#" class="text-gray-500 hover:text-gray-300 transition">이용약관</a>
+          <span class="text-gray-700">|</span>
+          <a href="#" class="text-gray-500 hover:text-gray-300 transition">개인정보처리방침</a>
+          <span class="text-gray-700">|</span>
+          <a href="#" class="text-gray-500 hover:text-gray-300 transition">고객문의</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Mobile hamburger menu toggle
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    hamburgerBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      hamburgerIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all card-hover elements for scroll animations
+    document.querySelectorAll('.card-hover').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+
+    // Navbar shadow on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        nav.classList.add('shadow-md');
+        nav.classList.remove('shadow-sm');
+      } else {
+        nav.classList.remove('shadow-md');
+        nav.classList.add('shadow-sm');
+      }
+    });
+  </script>
+
+</body>
+</html>
